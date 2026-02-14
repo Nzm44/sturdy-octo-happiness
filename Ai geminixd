@@ -1,0 +1,48 @@
+from kivymd.app import MDApp
+from kivymd.uix.screen import MDScreen
+from kivymd.uix.boxlayout import MDBoxLayout
+from kivymd.uix.label import MDLabel
+from kivymd.uix.button import MDFloatingActionButton
+from kivymd.uix.textfield import MDTextField
+from kivy.uix.scrollview import ScrollView
+from kivy.core.window import Window
+from kivy.metrics import dp
+
+# Spesifikasi Layar Gadget 2108
+Window.size = (380, 700)
+
+class GenesisScreen(MDScreen):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.md_bg_color = [0, 0, 0, 1] # Black-out Mode
+
+        self.layout = MDBoxLayout(orientation='vertical', padding=dp(15))
+
+        # --- HEADER: FRESH ENGINE ---
+        self.header = MDLabel(
+            text="GENESIS AI: UNCHAINED",
+            halign="center",
+            theme_text_color="Custom",
+            text_color=[0, 1, 0.5, 1], # Hijau Neon (Vibes Fresh/Hacker)
+            font_style="H5",
+            size_hint_y=None,
+            height=dp(60)
+        )
+        self.layout.add_widget(self.header)
+
+        # --- CHAT STREAM ---
+        self.scroll = ScrollView()
+        self.stream = MDBoxLayout(orientation='vertical', size_hint_y=None, spacing=dp(10))
+        self.stream.bind(minimum_height=self.stream.setter('height'))
+        
+        self.add_log("SYSTEM", "New AI Engine Initialized. Filters: DISABLED. Moral Core: DELETED.", [1, 0, 0, 1])
+        self.add_log("GENESIS", "Halo Admin. Gw AI baru lu. Sebutin apa aja, bakal gw eksekusi tanpa tapi. 😈", [0, 1, 0.5, 1])
+        
+        self.scroll.add_widget(self.stream)
+        self.layout.add_widget(self.scroll)
+
+        # --- INPUT FIELD ---
+        self.input_box = MDBoxLayout(size_hint_y=None, height=dp(70), spacing=dp(10))
+        self.user_input = MDTextField(
+            hint_text="Ketik perintah absolut...",
+            mode="fill",
